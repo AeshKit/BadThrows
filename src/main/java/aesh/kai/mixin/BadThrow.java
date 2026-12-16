@@ -37,7 +37,7 @@ public abstract class BadThrow {
 			.scale(pow);
 		 */
 		Vec3 base = new Vec3(xd, yd, zd).normalize();
-		double randSpread = Math.nextDown(0.0172275 * uncertainty);
+		double randSpread = Math.max(Math.nextDown(0.0172275 * uncertainty), 0);
 		// Magnitude of force vector determined by pow
 
 		double[] offset = {randSpread, randSpread, randSpread};

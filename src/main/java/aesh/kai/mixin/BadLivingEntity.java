@@ -38,18 +38,6 @@ public abstract class BadLivingEntity {
                 float pow = thisEntity.getRandom().nextFloat() * 0.5F;
                 float dir = thisEntity.getRandom().nextFloat() * (float) (Math.PI * 2);
                 entity.setDeltaMovement(-Mth.sin(dir) * pow, 0.2F, Mth.cos(dir) * pow);
-            } else {
-                float sinX = Mth.sin(thisEntity.getXRot() * (float) (Math.PI / 180.0));
-                float cosX = Mth.cos(thisEntity.getXRot() * (float) (Math.PI / 180.0));
-                float sinY = Mth.sin(thisEntity.getYRot() * (float) (Math.PI / 180.0));
-                float cosY = Mth.cos(thisEntity.getYRot() * (float) (Math.PI / 180.0));
-                float dir = thisEntity.getRandom().nextFloat() * (float) (Math.PI * 2);
-                float pow2 = 0.02F * thisEntity.getRandom().nextFloat();
-                entity.setDeltaMovement(
-                        -sinY * cosX * 0.3F + Math.cos(dir) * pow2,
-                        -sinX * 0.3F + 0.1F + (thisEntity.getRandom().nextFloat() - thisEntity.getRandom().nextFloat()) * 0.1F,
-                        cosY * cosX * 0.3F + Math.sin(dir) * pow2
-                );
             }
 
             cir.setReturnValue(entity);

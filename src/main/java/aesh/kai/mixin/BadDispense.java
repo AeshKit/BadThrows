@@ -4,7 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.Direction;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
+import net.minecraft.core.dispenser.DropItemDispenseBehavior;
 import net.minecraft.world.entity.item.ItemEntity;
 import org.apache.commons.lang3.RandomUtils;
 import org.spongepowered.asm.mixin.Mixin;
@@ -13,11 +13,11 @@ import org.spongepowered.asm.mixin.injection.At;
 
 import static aesh.kai.config.Configs.syncedConfig;
 
-@Mixin(DefaultDispenseItemBehavior.class)
+@Mixin(DropItemDispenseBehavior.class)
 public class BadDispense {
 
     @WrapOperation(
-            method = "spawnItem",
+            method = "spawnItem(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/item/ItemStack;ILnet/minecraft/core/Direction;Lnet/minecraft/core/Position;)V",
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/world/entity/item/ItemEntity;setDeltaMovement(DDD)V"

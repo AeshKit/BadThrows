@@ -17,7 +17,7 @@ public class BadItemEntity {
     )
     private double aesh$badDouble(double original) {
         if(syncedConfig.doItemEntityLogic && syncedConfig.globalToggle) return badBlock();
-        return RandomUtils.insecure().randomDouble(0D, 1D);
+        return original;
     }
 
     /*

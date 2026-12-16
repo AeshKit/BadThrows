@@ -147,7 +147,7 @@ public abstract class BadLivingEntity {
                 tot: 0.7855899
 
              We get this due to similar values hitting the same entry in the lookup table.
-             Honestly, the differnce in distance is negligible, but it's still there.
+             Honestly, the difference in distance is negligible, but it's still there.
              That's why those values are preferred, but it can still be anything.
              */
 
@@ -160,7 +160,7 @@ public abstract class BadLivingEntity {
                 case 4 -> 4.7122F; // max X
                 default -> RandomUtils.insecure().randomFloat(0, 1) * ((float)Math.PI * 2F);
             };
-            entity.setDeltaMovement((double)(-Mth.sin((double)dir) * pow), (double)0.2F, (double)(Mth.cos((double)dir) * pow));
+            entity.setDeltaMovement((-Mth.sin(dir) * pow), 0.2F, (Mth.cos(dir) * pow));
 
             cir.setReturnValue(entity);
         } else { // Drop

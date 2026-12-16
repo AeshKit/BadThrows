@@ -16,8 +16,8 @@ public class ServerConfig extends Config {
     public boolean doItemEntityLogic = true;
     public boolean doDropperLogic = true;
 
-    public double directionVariance = 0.1D;
-    public double magnitudeVariance = 0.075D;
+    public double directionVariance = 0.04D;
+    public double magnitudeVariance = 0.05D;
 
     @Override
     public int defaultPermLevel() {

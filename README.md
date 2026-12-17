@@ -44,7 +44,7 @@ You can install this mod directly through [Modrinth](https://modrinth.com/mod/ba
 
 ## Dependencies
 
-This mod depends on [Fzzy Config](https://modrinth.com/mod/fzzy-config) for configuration (server & client), and [Mod Menu](https://modrinth.com/mod/modmenu) is heavily recommended (client). The dependencies will be automatically installed alongside BadThrows if you download the mod in the Prism Launcher or similar.
+This mod depends on [Fzzy Config](https://modrinth.com/mod/fzzy-config) for configuration (server & client). The dependencies will be automatically installed alongside BadThrows if you download the mod in the Prism Launcher or similar.
 
 # License
 

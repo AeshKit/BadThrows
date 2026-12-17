@@ -7,7 +7,7 @@
 
 # BadThrows
 
-A Fabric mod that always returns extreme projectile & item force vector values.
+A Fabric mod that always favors extreme projectile & item force vector values.
 
 This mod is used to test pearl alignments and contraptions that depend upon item scatters & projectiles.
 

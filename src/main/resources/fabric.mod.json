@@ -3,7 +3,7 @@
 	"id": "bad-throws",
 	"version": "${version}",
 	"name": "BadThrows",
-	"description": "Always gives extreme projectile direction vectors.",
+	"description": "Always favors extreme random trajectories.",
 	"authors": [
 		"KaidenKraft"
 	],

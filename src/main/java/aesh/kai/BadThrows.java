@@ -2,7 +2,6 @@ package aesh.kai;
 
 import aesh.kai.config.Configs;
 import net.fabricmc.api.ModInitializer;
-
 import net.minecraft.resources.Identifier;
 import org.apache.commons.lang3.RandomUtils;
 import org.slf4j.Logger;

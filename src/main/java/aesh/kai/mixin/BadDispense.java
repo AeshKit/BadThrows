@@ -42,19 +42,19 @@ public class BadDispense {
         // double pow = random.nextDouble() * 0.1 + 0.2;
         // Result of Math.nextDown(1.0) * 0.1 + 0.2 is exactly 0.3 in Java
         final double pow = BadThrows.triangleEdgeDistribution(0.3D, 0.2D, syncedConfig.magnitudeScaler);
-
+        final double spread = 0.0172275 * accuracy;
         // Triangle Dist: Mean + Spread * (double on (-1, 1))
-        // x as ((double)direction.getStepX() * pow) + 0.0172275 * (double)accuracy * (-1, 1)
-        x = Math.nextDown(((double)direction.getStepX() * pow) + (0.0172275 * accuracy));
-        x = BadThrows.triangleEdgeDistribution(x, -x, syncedConfig.directionScaler);
+        // x as ((double)direction.getStepX() * pow) + spread * (-1, 1)
+        x = Math.nextDown(((double)direction.getStepX() * pow));
+        x += BadThrows.triangleEdgeDistribution(spread, -spread, syncedConfig.directionScaler);
 
-        // y as 0.2 + 0.0172275 * (double)accuracy * (-1, 1)
-        y = Math.nextDown(0.2 + (0.0172275 * accuracy));
-        y = BadThrows.triangleEdgeDistribution(y, -y, syncedConfig.directionScaler);
+        // y as 0.2 + spread * (-1, 1)
+        y = Math.nextDown(0.2);
+        y += BadThrows.triangleEdgeDistribution(spread, -spread, syncedConfig.directionScaler);
 
-        // z as (double)direction.getStepZ() * pow + 0.0172275 * (double)accuracy * (-1, 1)
-        z = Math.nextDown(((double)direction.getStepZ() * pow) + (0.0172275 * accuracy));
-        z = BadThrows.triangleEdgeDistribution(z, -z, syncedConfig.directionScaler);
+        // z as (double)direction.getStepZ() * pow + spread * (-1, 1)
+        z = Math.nextDown((double)direction.getStepZ() * pow);
+        z += BadThrows.triangleEdgeDistribution(spread, -spread, syncedConfig.directionScaler);
         entity.setDeltaMovement(x, y, z);
     }
 }

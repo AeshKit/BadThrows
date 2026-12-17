@@ -141,7 +141,7 @@ public abstract class BadLivingEntity {
              That's why those values are preferred, but it can still be anything.
              */
 
-            int rand = RandomUtils.insecure().randomInt(0, 5 + (int)(syncedConfig.directionScaler * 15));
+            int rand = RandomUtils.insecure().randomInt(0, 10);
             float dir = switch(rand) {
                 case 0 -> 0.7855F; // max total
                 case 1 -> 2.3563F; // max total
@@ -185,7 +185,7 @@ public abstract class BadLivingEntity {
                 default -> (float) Math.PI; // min x
             };
 
-            // float pow2 = 0.02F * this.random.nextFloat(); // pow2 defined on [0, 0.2)
+            // float pow2 = 0.02F * this.random.nextFloat(); // pow2 defined on [0, 0.02)
             final float pow2 = BadThrows.triangleEdgeDistribution(0.02F * Math.nextDown(1F), 0F, (float)syncedConfig.magnitudeScaler);
 
             // triangle as (this.random.nextFloat() - this.random.nextFloat()), defined on (-1, 1)

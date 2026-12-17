@@ -39,11 +39,11 @@ public abstract class BadProjectile {
 		 */
 		Vec3 base = new Vec3(xd, yd, zd).normalize();
 		double randSpread = Math.max(Math.nextDown(0.0172275 * uncertainty), 0);
-		// Magnitude of force vector determined by pow
 
+		// Magnitude of force vector determined by pow
 		double[] offset = {randSpread, randSpread, randSpread};
 		for(int i = 0; i < 3; ++i) {
-			offset[i] = BadThrows.triangleEdgeDistribution(Math.nextDown(offset[i]), 0D, syncedConfig.directionVariance);
+			offset[i] = BadThrows.triangleEdgeDistribution(Math.nextDown(offset[i]), -Math.nextDown(offset[i]), syncedConfig.directionVariance);
 			if(RandomUtils.insecure().randomInt(0, 2) == 0)
 				offset[i] *= -1;
 		}

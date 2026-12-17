@@ -11,7 +11,7 @@ public class ServerConfig extends Config {
         super(Identifier.fromNamespaceAndPath(MOD_ID, "bad_config"));
     }
 
-    public boolean globalToggle = true;
+    public boolean globalToggle = false;
     public boolean doProjectileLogic = true;
     public boolean doLivingEntityLogic = true;
     public boolean doItemEntityLogic = true;
@@ -20,7 +20,7 @@ public class ServerConfig extends Config {
     @ValidatedDouble.Restrict(min = 0D, max = 2D)
     public double directionVariance = 1.1D;
     @ValidatedDouble.Restrict(min = 0D, max = 2D)
-    public double magnitudeVariance = 0.2D;
+    public double magnitudeVariance = 0.8D;
 
     @Override
     public int defaultPermLevel() {

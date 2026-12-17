@@ -6,7 +6,7 @@
 		"BadDispense",
 		"BadItemEntity",
 		"BadLivingEntity",
-		"BadThrow"
+		"BadProjectile"
 	],
 	"injectors": {
 		"defaultRequire": 1

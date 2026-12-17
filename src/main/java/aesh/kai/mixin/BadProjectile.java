@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import static aesh.kai.config.Configs.syncedConfig;
 
 @Mixin(Projectile.class)
-public abstract class BadThrow {
+public abstract class BadProjectile {
 	@Inject(method = "getMovementToShoot", at = @At(value = "RETURN"), cancellable = true)
 	private void aesh$badThrow(double xd,
 							   double yd,

@@ -29,7 +29,7 @@ The scaler values are used to define how the value is chosen:
 * *1 will result in a random V distribution [ prioritizing extreme values ]*
 * *2 will be a uniform distribution.*
 
-The probability distribution for different scaler values is visualized below, where each end of the graph represents an extremum of what's typically a triangle distribution or uniform distribution. 
+The probability distribution for different trajectories is visualized below, where each end of the graph represents an extremum of what's typically a triangle distribution or uniform distribution. 
 
 <p align="left">
   <img

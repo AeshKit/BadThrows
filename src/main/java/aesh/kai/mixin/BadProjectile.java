@@ -22,8 +22,8 @@ public abstract class BadProjectile {
 							   float  uncertainty,
 	                           CallbackInfoReturnable<Vec3> cir) {
 
-		if(syncedConfig.doProjectileLogic && syncedConfig.globalToggle)
-			badBlock(xd, yd, zd, pow, uncertainty, cir);
+		if(!syncedConfig.doProjectileLogic || !syncedConfig.globalToggle) return;
+		badBlock(xd, yd, zd, pow, uncertainty, cir);
 	}
 
 	@Unique

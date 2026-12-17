@@ -30,19 +30,8 @@ public abstract class BadLivingEntity {
     )
     private void aesh$badItemStackDrop(final ItemStack itemStack, final boolean randomly, final boolean thrownFromHand, CallbackInfoReturnable<ItemEntity> cir,
                                        @Local(name = "entity") ItemEntity entity) {
-
-        if(syncedConfig.doLivingEntityLogic && syncedConfig.globalToggle) overwriteBlock(randomly, cir, entity);
-        else {
-            LivingEntity thisEntity = (LivingEntity)(Object) this;
-
-            if(randomly) {
-                float pow = thisEntity.getRandom().nextFloat() * 0.5F;
-                float dir = thisEntity.getRandom().nextFloat() * (float) (Math.PI * 2);
-                entity.setDeltaMovement(-Mth.sin(dir) * pow, 0.2F, Mth.cos(dir) * pow);
-            }
-
-            cir.setReturnValue(entity);
-        }
+        if(!syncedConfig.doLivingEntityLogic || !syncedConfig.globalToggle) return;
+        overwriteBlock(randomly, cir, entity);
     }
 
     @Unique

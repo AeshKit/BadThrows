@@ -13,7 +13,7 @@ This mod is used to test pearl alignments and contraptions that depend upon item
 
 ### Usage
 
-This mod must also be installed on the server or used in singleplayer to work, and users of the mod must be operator status to modify the config of a remote server. Mod is off by default.
+This mod must also be installed on the server or used in singleplayer to work. Users of the mod must be operator status to modify the config of a remote server. Mod is off by default.
 
 This mod affects the force vectors of:
 * *Player death item scatters*

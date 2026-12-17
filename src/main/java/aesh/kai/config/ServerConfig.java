@@ -18,9 +18,9 @@ public class ServerConfig extends Config {
     public boolean doDropperLogic = true;
 
     @ValidatedDouble.Restrict(min = 0D, max = 2D)
-    public double directionVariance = 1D;
+    public double directionVariance = 1.1D;
     @ValidatedDouble.Restrict(min = 0D, max = 2D)
-    public double magnitudeVariance = 0.05D;
+    public double magnitudeVariance = 0.2D;
 
     @Override
     public int defaultPermLevel() {

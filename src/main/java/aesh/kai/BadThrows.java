@@ -22,19 +22,19 @@ public class BadThrows implements ModInitializer {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
 	}
 
-	public static double triangleEdgeDistribution(double maxValue, double variance) {
+	public static double triangleEdgeDistribution(double maxValue, double minValue, double variance) {
 		if(variance <= 0D) return maxValue;
-		double span = maxValue * variance;
-		double r1 = RandomUtils.insecure().randomDouble(0D, 1D);
-		double r2 = RandomUtils.insecure().randomDouble(0D, 1D);
-		return maxValue - span * Math.min(r1, r2);
+		final double span = (maxValue - minValue) * variance;
+		final double r1 = RandomUtils.insecure().randomDouble(0D, 1D);
+		final double r2 = RandomUtils.insecure().randomDouble(0D, 1D);
+		return (r1 >= r2 ? minValue : maxValue) + (r1 - r2) * span * 0.5D;
 	}
 
-	public static float triangleEdgeDistribution(float maxValue, float variance) {
+	public static float triangleEdgeDistribution(float maxValue, float minValue, float variance) {
 		if(variance <= 0F) return maxValue;
-		float span = maxValue * variance;
-		float r1 = RandomUtils.insecure().randomFloat(0F, 1F);
-		float r2 = RandomUtils.insecure().randomFloat(0F, 1F);
-		return maxValue - span * Math.min(r1, r2);
+		final float span = (maxValue - minValue) * variance;
+		final float r1 = RandomUtils.insecure().randomFloat(0F, 1F);
+		final float r2 = RandomUtils.insecure().randomFloat(0F, 1F);
+		return (r1 >= r2 ? minValue : maxValue) + (r1 - r2) * span * 0.5F;
 	}
 }

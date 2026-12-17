@@ -43,7 +43,7 @@ public abstract class BadProjectile {
 
 		double[] offset = {randSpread, randSpread, randSpread};
 		for(int i = 0; i < 3; ++i) {
-			offset[i] = BadThrows.triangleEdgeDistribution(Math.nextDown(offset[i]), syncedConfig.directionVariance);
+			offset[i] = BadThrows.triangleEdgeDistribution(Math.nextDown(offset[i]), 0D, syncedConfig.directionVariance);
 			if(RandomUtils.insecure().randomInt(0, 2) == 0)
 				offset[i] *= -1;
 		}

@@ -5,13 +5,15 @@
     style="image-rendering: pixelated;">
 </p>
 
-# Bad Throws
+# BadThrows
 
 A Fabric mod that always returns extreme projectile & item force vector values.
 
-### How ?
+This mod is used to test pearl alignments and contraptions that depend upon item scatters & projectiles.
 
-When choosing what velocity to give a projectile or item entity, Minecraft has random variance for each initial force vector given to the object, creating a cube of possible vector end-points where values closer to the center are linearly more likely.
+### Usage
+
+This mod must also be installed on the server or used in singleplayer to work, and users of the mod must be operator status to modify the config. Mod is off by default.
 
 This mod affects the force vectors of:
 * *Player death item scatters*
@@ -19,17 +21,17 @@ This mod affects the force vectors of:
 * *Item & tile drops*
 * *Thrown projectiles*
 
-This mod chooses the most extreme, theoretically possible values for these vector end-points, with some variation according to the config if so desired. Each aspect of the mod is toggleable per-server. Note that players require permission level 2 to modify the server config in the client-side mod menu.
+All of which are toggleable, including a global toggle for the mod.
 
-### Why ?
-
-Most pearl or arrow lineups, as well as systems using dropped items are luck-dependent. With a bad throw, the whole machine can break. When using these mechanics in-game, make sure that it works, even with a bad throw.
+The scaler values are used to define how the value is chosen: Values closer to 0 will yield more extreme throws with less randomness. 0 will always return the most extreme throw, 1 will result in a random V distribution [ prioritizing extreme values ], and 2 will be a uniform distribution. This applies for releases on and after 26.4
 
 # Installation
 
-To install, grab the latest .jar from the [releases page](https://github.com/AeshKit/BadThrows/releases/) [ NOT sources ], and copy it into the `/mods/` folder of your Minecraft instance
+You can install this mod directly through [Modrinth](https://modrinth.com/mod/badthrows) and [CurseForge](https://www.curseforge.com/minecraft/mc-mods/bad-throws/), or grab the latest .jar from [releases](https://github.com/AeshKit/BadThrows/releases/) and copy it into the `/mods/` folder of your Minecraft instance.
 
-You can also install this mod directly on [Modrinth](https://modrinth.com/mod/badthrows) and [CurseForge](https://www.curseforge.com/minecraft/mc-mods/bad-throws/)
+# Dependencies
+
+This mod depends on [Fzzy Config](https://modrinth.com/mod/fzzy-config) for configuration (server & client), and [Mod Menu](https://modrinth.com/mod/modmenu) is heavily recommended (client). The dependencies will be automatically installed alongside BadThrows if you download the mod in the Prism Launcher or similar.
 
 # License
 

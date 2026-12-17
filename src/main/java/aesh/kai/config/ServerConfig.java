@@ -11,7 +11,7 @@ public class ServerConfig extends Config {
         super(Identifier.fromNamespaceAndPath(MOD_ID, "bad_config"));
     }
 
-    // bad practice to make them all public; I'm just lazy. Read fzzy docs for info on get()
+    // bad practice to access directly; I'm just lazy. Read fzzy docs for info on get()
     public boolean globalToggle = false;
     public boolean doProjectileLogic = true;
     public boolean doLivingEntityLogic = true;

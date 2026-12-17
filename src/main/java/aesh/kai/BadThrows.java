@@ -18,6 +18,7 @@ public class BadThrows implements ModInitializer {
 		LOGGER.info("Is dat lebrawnn jaems?");
 	}
 
+	@SuppressWarnings("unused")
 	public static Identifier id(String path) {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
 	}
@@ -44,7 +45,7 @@ public class BadThrows implements ModInitializer {
 		final double r2 = RandomUtils.insecure().randomDouble(0D, 1D);
 		// Right triangle dist from [0, 1) preferring values closer to 0.
 		double offset = Math.abs(r1 - r2) * span * scaler;
-		// reflect values out of range back into range.
+		// reflect about x=minValue for values out of range. Reflecting here flattens the tail-end of the distribution
 		if(offset > span) offset = 2D * span - offset;
 
 		return preferHigher ? maxValue - offset : minValue + offset;

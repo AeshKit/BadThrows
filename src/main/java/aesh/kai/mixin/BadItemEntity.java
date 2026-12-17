@@ -30,7 +30,7 @@ public class BadItemEntity {
         double out;
         final double diff = RandomUtils.insecure().randomDouble(
                 0D,
-                Math.min(syncedConfig.magnitudeVariance, Math.nextDown(1D))
+                Math.min(syncedConfig.magnitudeScaler, Math.nextDown(1D))
         );
         if(RandomUtils.insecure().randomInt(0, 2) == 0) {
             out = 0D + diff;

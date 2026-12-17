@@ -49,7 +49,7 @@ public abstract class BadLivingEntity {
     private void overwriteBlock(boolean randomly, CallbackInfoReturnable<ItemEntity> cir, ItemEntity entity) {
         if(randomly) {
             // float pow = this.random.nextFloat() * 0.5F; // pow defined on [0, 0.5)
-            final float pow = BadThrows.singleTriangleEdgeDistribution(Math.nextDown(1F) * 0.5F, 0F, (float)syncedConfig.magnitudeVariance, true);
+            final float pow = BadThrows.singleTriangleEdgeDistribution(Math.nextDown(1F) * 0.5F, 0F, (float)syncedConfig.magnitudeScaler, true);
             /* Range of dir [ from source code ]
 
                 dir == nextFloat() * ((float)Math.PI * 2F);     Given
@@ -152,7 +152,7 @@ public abstract class BadLivingEntity {
              That's why those values are preferred, but it can still be anything.
              */
 
-            int rand = RandomUtils.insecure().randomInt(0, 5 + (int)(syncedConfig.directionVariance * 15));
+            int rand = RandomUtils.insecure().randomInt(0, 5 + (int)(syncedConfig.directionScaler * 15));
             float dir = switch(rand) {
                 case 0 -> 0.7855F; // max total
                 case 1 -> 2.3563F; // max total
@@ -197,10 +197,10 @@ public abstract class BadLivingEntity {
             };
 
             // float pow2 = 0.02F * this.random.nextFloat(); // pow2 defined on [0, 0.2)
-            final float pow2 = BadThrows.triangleEdgeDistribution(0.02F * Math.nextDown(1F), 0F, (float)syncedConfig.magnitudeVariance);
+            final float pow2 = BadThrows.triangleEdgeDistribution(0.02F * Math.nextDown(1F), 0F, (float)syncedConfig.magnitudeScaler);
 
             // triangle as (this.random.nextFloat() - this.random.nextFloat()), defined on (-1, 1)
-            final float triangle = BadThrows.triangleEdgeDistribution(Math.nextDown(1F), Math.nextUp(-1F), (float)syncedConfig.magnitudeVariance);
+            final float triangle = BadThrows.triangleEdgeDistribution(Math.nextDown(1F), Math.nextUp(-1F), (float)syncedConfig.magnitudeScaler);
 
             entity.setDeltaMovement(
                     -sinY * cosX * 0.3F + Math.cos(dir) * pow2,

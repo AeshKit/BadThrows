@@ -45,7 +45,7 @@ public class BadDispense {
         // Result of Math.nextDown(1.0) * 0.1 + 0.2 is exactly 0.3 in Java
         final double pow = 0.3 - RandomUtils.insecure().randomDouble(
                 0D,
-                Math.min(syncedConfig.magnitudeVariance, 0.1D)
+                Math.min(syncedConfig.magnitudeScaler, 0.1D)
         );
 
         double mult = Math.nextDown(1.0);
@@ -54,19 +54,19 @@ public class BadDispense {
         mult = maybeInvert(mult);
         x = ((double) direction.getStepX() * pow) + (0.0172275 * accuracy) * (mult - RandomUtils.insecure().randomDouble(
                 0D,
-                Math.min(syncedConfig.directionVariance, Math.abs(mult))
+                Math.min(syncedConfig.directionScaler, Math.abs(mult))
         ));
 
         mult = maybeInvert(mult);
         y = 0.2 + (0.0172275 * accuracy) * (mult - RandomUtils.insecure().randomDouble(
                 0D,
-                Math.min(syncedConfig.directionVariance, Math.abs(mult))
+                Math.min(syncedConfig.directionScaler, Math.abs(mult))
         ));
 
         mult = maybeInvert(mult);
         z = ((double) direction.getStepZ() * pow) + (0.0172275 * accuracy) * (mult - RandomUtils.insecure().randomDouble(
                 0D,
-                Math.min(syncedConfig.directionVariance, Math.abs(mult))
+                Math.min(syncedConfig.directionScaler, Math.abs(mult))
         ));
 
         entity.setDeltaMovement(x, y, z);

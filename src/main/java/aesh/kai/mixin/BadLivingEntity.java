@@ -48,6 +48,10 @@ public abstract class BadLivingEntity {
     private void overwriteBlock(boolean randomly, CallbackInfoReturnable<ItemEntity> cir, ItemEntity entity) {
         if(randomly) {
             float pow = Math.nextDown(1F) * 0.5F;
+            {
+                double span = pow * syncedConfig.magnitudeVariance;
+
+            }
             pow -= Math.min(Math.nextDown((float)syncedConfig.magnitudeVariance), Math.nextUp(0.5F));
             /* Range of dir [ from source code ]
 

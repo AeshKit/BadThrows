@@ -1,5 +1,6 @@
 package aesh.kai.mixin;
 
+import aesh.kai.BadThrows;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.phys.Vec3;
 import org.apache.commons.lang3.RandomUtils;
@@ -42,11 +43,7 @@ public abstract class BadProjectile {
 
 		double[] offset = {randSpread, randSpread, randSpread};
 		for(int i = 0; i < 3; ++i) {
-			offset[i] -= RandomUtils.insecure().randomDouble(
-					0D,
-					Math.min(syncedConfig.directionVariance, Math.nextDown(randSpread))
-			);
-
+			offset[i] = BadThrows.triangleEdgeDistribution(Math.nextDown(offset[i]), syncedConfig.directionVariance);
 			if(RandomUtils.insecure().randomInt(0, 2) == 0)
 				offset[i] *= -1;
 		}

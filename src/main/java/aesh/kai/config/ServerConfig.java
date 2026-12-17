@@ -17,9 +17,9 @@ public class ServerConfig extends Config {
     public boolean doItemEntityLogic = true;
     public boolean doDropperLogic = true;
 
-    @ValidatedDouble.Restrict(min = 0D, max = 1D)
-    public double directionVariance = 0.04D;
-    @ValidatedDouble.Restrict(min = 0D, max = 1D)
+    @ValidatedDouble.Restrict(min = 0D, max = 2D)
+    public double directionVariance = 1D;
+    @ValidatedDouble.Restrict(min = 0D, max = 2D)
     public double magnitudeVariance = 0.05D;
 
     @Override

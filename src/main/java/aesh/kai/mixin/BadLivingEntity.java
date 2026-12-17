@@ -2,6 +2,7 @@
 
 package aesh.kai.mixin;
 
+import aesh.kai.BadThrows;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
@@ -47,12 +48,8 @@ public abstract class BadLivingEntity {
     @Unique
     private void overwriteBlock(boolean randomly, CallbackInfoReturnable<ItemEntity> cir, ItemEntity entity) {
         if(randomly) {
-            float pow = Math.nextDown(1F) * 0.5F;
-            {
-                double span = pow * syncedConfig.magnitudeVariance;
-
-            }
-            pow -= Math.min(Math.nextDown((float)syncedConfig.magnitudeVariance), Math.nextUp(0.5F));
+            // float pow = this.random.nextFloat() * 0.5F; // pow defined on [0, 0.5)
+            final float pow = BadThrows.singleTriangleEdgeDistribution(Math.nextDown(1F) * 0.5F, 0F, (float)syncedConfig.magnitudeVariance, true);
             /* Range of dir [ from source code ]
 
                 dir == nextFloat() * ((float)Math.PI * 2F);     Given
@@ -155,7 +152,7 @@ public abstract class BadLivingEntity {
              That's why those values are preferred, but it can still be anything.
              */
 
-            int rand = RandomUtils.insecure().randomInt(0, 13);
+            int rand = RandomUtils.insecure().randomInt(0, 5 + (int)(syncedConfig.directionVariance * 15));
             float dir = switch(rand) {
                 case 0 -> 0.7855F; // max total
                 case 1 -> 2.3563F; // max total
@@ -199,19 +196,11 @@ public abstract class BadLivingEntity {
                 default -> (float) Math.PI; // min x
             };
 
-            float pow2 = 0.02F * Math.nextDown(1F);
-            pow2 -= RandomUtils.insecure().randomFloat(
-                    0F,
-                    Math.min((float)syncedConfig.magnitudeVariance, Math.nextDown(0.02F))
-            );
+            // float pow2 = 0.02F * this.random.nextFloat(); // pow2 defined on [0, 0.2)
+            final float pow2 = BadThrows.triangleEdgeDistribution(0.02F * Math.nextDown(1F), 0F, (float)syncedConfig.magnitudeVariance);
 
-            float triangle = Math.nextDown(1F);
-            triangle -= RandomUtils.insecure().randomFloat(
-                    0F,
-                    Math.min((float)syncedConfig.magnitudeVariance, Math.nextDown(1F))
-            );
-
-            if(RandomUtils.insecure().randomInt(0, 2) == 1) triangle *= -1;
+            // triangle as (this.random.nextFloat() - this.random.nextFloat()), defined on (-1, 1)
+            final float triangle = BadThrows.triangleEdgeDistribution(Math.nextDown(1F), Math.nextUp(-1F), (float)syncedConfig.magnitudeVariance);
 
             entity.setDeltaMovement(
                     -sinY * cosX * 0.3F + Math.cos(dir) * pow2,

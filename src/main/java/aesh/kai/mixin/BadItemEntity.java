@@ -16,7 +16,7 @@ public class BadItemEntity {
     )
     private double aesh$badDouble(double original) {
         if(syncedConfig.doItemEntityLogic && syncedConfig.globalToggle)
-            return BadThrows.triangleEdgeDistribution(Math.nextDown(1D), 0, syncedConfig.magnitudeScaler);
+            return BadThrows.triangleEdgeDistribution(0, Math.nextDown(1D), syncedConfig.magnitudeScaler);
         return original;
     }
 

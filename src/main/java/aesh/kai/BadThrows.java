@@ -22,21 +22,21 @@ public class BadThrows implements ModInitializer {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
 	}
 
-	public static double triangleEdgeDistribution(double maxValue, double minValue, double scaler) {
+	public static double triangleEdgeDistribution(double minValue, double maxValue, double scaler) {
 		final double span = (maxValue - minValue) * scaler;
 		final double r1 = RandomUtils.insecure().randomDouble(0D, 1D);
 		final double r2 = RandomUtils.insecure().randomDouble(0D, 1D);
 		return (r1 >= r2 ? minValue : maxValue) + (r1 - r2) * span * 0.5D;
 	}
 
-	public static float triangleEdgeDistribution(float maxValue, float minValue, float scaler) {
+	public static float triangleEdgeDistribution(float minValue, float maxValue, float scaler) {
 		final float span = (maxValue - minValue) * scaler;
 		final float r1 = RandomUtils.insecure().randomFloat(0F, 1F);
 		final float r2 = RandomUtils.insecure().randomFloat(0F, 1F);
 		return (r1 >= r2 ? minValue : maxValue) + (r1 - r2) * span * 0.5F;
 	}
 
-	public static float singleTriangleEdgeDistribution(float maxValue, float minValue, float scaler, boolean preferHigher) {
+	public static float singleTriangleEdgeDistribution(float minValue, float maxValue, float scaler, boolean preferHigher) {
 		final float span = maxValue - minValue;
 		final float r1 = RandomUtils.insecure().randomFloat(0F, 1F);
 		final float r2 = RandomUtils.insecure().randomFloat(0F, 1F);

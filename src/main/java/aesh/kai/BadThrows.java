@@ -33,14 +33,7 @@ public class BadThrows implements ModInitializer {
 	}
 
 	public static float triangleEdgeDistribution(float minValue, float maxValue, float scaler) {
-		final float span = (maxValue - minValue) * scaler;
-		final float r1 = RandomUtils.insecure().randomFloat(0F, Math.nextUp(1F));
-		final float r2 = RandomUtils.insecure().randomFloat(0F, Math.nextUp(1F));
-		final float offset = Math.abs(r1 - r2) * span * 0.5F;
-		return Math.clamp(
-				RandomUtils.insecure().randomBoolean() ? minValue + offset : maxValue - offset,
-				minValue, maxValue
-		);
+		return (float)triangleEdgeDistribution(minValue, maxValue, (double)scaler);
 	}
 
 	public static float singleTriangleEdgeDistribution(float minValue, float maxValue, float scaler, boolean preferHigher) {

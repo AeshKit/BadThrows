@@ -42,7 +42,7 @@ public class BadDispense {
         // double pow = random.nextDouble() * 0.1 + 0.2;
         // Result of Math.nextDown(1.0) * 0.1 + 0.2 is exactly 0.3 in Java
         final double pow = BadThrows.triangleEdgeDistribution(0.2D, 0.3D, syncedConfig.magnitudeScaler);
-        final double spread = 0.0172275 * accuracy;
+        final double spread = Math.nextDown(0.0172275 * accuracy);
         // Triangle Dist: Mean + Spread * (double on (-1, 1))
         // x as ((double)direction.getStepX() * pow) + spread * (-1, 1)
         x = Math.nextDown(((double)direction.getStepX() * pow));

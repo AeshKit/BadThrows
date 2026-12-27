@@ -1,10 +1,9 @@
 package aesh.kai.mixin;
 
+import aesh.kai.BadThrows;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.world.entity.item.ItemEntity;
-import org.apache.commons.lang3.RandomUtils;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
 import static aesh.kai.config.Configs.syncedConfig;
@@ -16,7 +15,8 @@ public class BadItemEntity {
             at = @At(value = "INVOKE", target = "Lnet/minecraft/util/RandomSource;nextDouble()D")
     )
     private double aesh$badDouble(double original) {
-        if(syncedConfig.doItemEntityLogic && syncedConfig.globalToggle) return badBlock();
+        if(syncedConfig.doItemEntityLogic && syncedConfig.globalToggle)
+            return BadThrows.triangleEdgeDistribution(Math.nextDown(1D), 0, syncedConfig.magnitudeScaler);
         return original;
     }
 
@@ -24,19 +24,4 @@ public class BadItemEntity {
     Original:
 		this.setDeltaMovement(this.random.nextDouble() * 0.2 - 0.1, 0.2, this.random.nextDouble() * 0.2 - 0.1);
      */
-
-    @Unique
-    private static double badBlock() {
-        double out;
-        final double diff = RandomUtils.insecure().randomDouble(
-                0D,
-                Math.min(syncedConfig.magnitudeScaler, Math.nextDown(1D))
-        );
-        if(RandomUtils.insecure().randomInt(0, 2) == 0) {
-            out = 0D + diff;
-        } else {
-            out = Math.nextDown(1D) - diff;
-        }
-        return out;
-    }
 }

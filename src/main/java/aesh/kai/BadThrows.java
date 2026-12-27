@@ -22,26 +22,26 @@ public class BadThrows implements ModInitializer {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
 	}
 
-	public static double triangleEdgeDistribution(double minValue, double maxValue, double scaler) {
-		final double span = (maxValue - minValue) * scaler;
+	public static double triangleEdgeDistribution(double minInclusive, double maxInclusive, double scaler) {
+		final double span = (maxInclusive - minInclusive) * scaler;
 		final double r1 = RandomUtils.insecure().randomDouble(0D, Math.nextUp(1D));
 		final double r2 = RandomUtils.insecure().randomDouble(0D, Math.nextUp(1D));
 		final double offset = Math.abs(r1 - r2) * span * 0.5D;
 		return Math.clamp(
-				RandomUtils.insecure().randomBoolean() ? minValue + offset : maxValue - offset,
-				minValue, maxValue
+				RandomUtils.insecure().randomBoolean() ? minInclusive + offset : maxInclusive - offset,
+				minInclusive, maxInclusive
 		);
 	}
 
-	public static float triangleEdgeDistribution(float minValue, float maxValue, double scaler) {
+	public static float triangleEdgeDistribution(float minInclusive, float maxInclusive, double scaler) {
 		return Math.clamp(
-				(float)triangleEdgeDistribution((double)minValue, maxValue, scaler),
-				minValue, maxValue
+				(float)triangleEdgeDistribution((double) minInclusive, maxInclusive, scaler),
+				minInclusive, maxInclusive
 		);
 	}
 
-	public static double singleTriangleEdgeDistribution(double minValue, double maxValue, double scaler, boolean preferHigher) {
-		final double span = maxValue - minValue;
+	public static double singleTriangleEdgeDistribution(double minInclusive, double maxInclusive, double scaler, boolean preferHigher) {
+		final double span = maxInclusive - minInclusive;
 		final double r1 = RandomUtils.insecure().randomFloat(0F, Math.nextUp(1F));
 		final double r2 = RandomUtils.insecure().randomFloat(0F, Math.nextUp(1F));
 		// Right triangle dist from [0, 1] preferring values closer to 0.
@@ -50,15 +50,15 @@ public class BadThrows implements ModInitializer {
 		if(offset > span) offset = 2F * span - offset;
 
 		return Math.clamp(
-				preferHigher ? maxValue - offset : minValue + offset,
-				minValue, maxValue
+				preferHigher ? maxInclusive - offset : minInclusive + offset,
+				minInclusive, maxInclusive
 		);
 	}
 
-	public static float singleTriangleEdgeDistribution(float minValue, float maxValue, double scaler, boolean preferHigher) {
+	public static float singleTriangleEdgeDistribution(float minInclusive, float maxInclusive, double scaler, boolean preferHigher) {
 		return Math.clamp(
-				(float)singleTriangleEdgeDistribution((double)minValue, maxValue, scaler, preferHigher),
-				minValue, maxValue
+				(float)singleTriangleEdgeDistribution((double) minInclusive, maxInclusive, scaler, preferHigher),
+				minInclusive, maxInclusive
 		);
 	}
 }

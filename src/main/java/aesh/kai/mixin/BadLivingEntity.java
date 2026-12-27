@@ -141,7 +141,7 @@ public abstract class BadLivingEntity {
              That's why those values are preferred, but it can still be anything.
              */
 
-            int rand = RandomUtils.insecure().randomInt(0, 10);
+            int rand = RandomUtils.insecure().randomInt(0, 100);
             float dir = switch(rand) {
                 case 0 -> 0.7855F; // max total
                 case 1 -> 2.3563F; // max total

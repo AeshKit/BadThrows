@@ -32,8 +32,8 @@ public class BadThrows implements ModInitializer {
 				minValue, maxValue);
 	}
 
-	public static float triangleEdgeDistribution(float minValue, float maxValue, float scaler) {
-		return (float)triangleEdgeDistribution(minValue, maxValue, (double)scaler);
+	public static float triangleEdgeDistribution(float minValue, float maxValue, double scaler) {
+		return (float)triangleEdgeDistribution((double)minValue, maxValue, scaler);
 	}
 
 	public static float singleTriangleEdgeDistribution(float minValue, float maxValue, float scaler, boolean preferHigher) {

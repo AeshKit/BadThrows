@@ -186,10 +186,10 @@ public abstract class BadLivingEntity {
             };
 
             // float pow2 = 0.02F * this.random.nextFloat(); // pow2 defined on [0, 0.02)
-            final float pow2 = BadThrows.triangleEdgeDistribution(0F, 0.02F * Math.nextDown(1F), (float)syncedConfig.magnitudeScaler);
+            final float pow2 = BadThrows.triangleEdgeDistribution(0F, 0.02F * Math.nextDown(1F), syncedConfig.magnitudeScaler);
 
             // triangle as (this.random.nextFloat() - this.random.nextFloat()), defined on (-1, 1)
-            final float triangle = BadThrows.triangleEdgeDistribution(Math.nextUp(-1F), Math.nextDown(1F), (float)syncedConfig.magnitudeScaler);
+            final float triangle = BadThrows.triangleEdgeDistribution(Math.nextUp(-1F), Math.nextDown(1F), syncedConfig.magnitudeScaler);
 
             entity.setDeltaMovement(
                     -sinY * cosX * 0.3F + Math.cos(dir) * pow2,

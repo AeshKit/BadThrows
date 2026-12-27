@@ -29,24 +29,35 @@ public class BadThrows implements ModInitializer {
 		final double offset = Math.abs(r1 - r2) * span * 0.5D;
 		return Math.clamp(
 				RandomUtils.insecure().randomBoolean() ? minValue + offset : maxValue - offset,
-				minValue, maxValue);
+				minValue, maxValue
+		);
 	}
 
 	public static float triangleEdgeDistribution(float minValue, float maxValue, double scaler) {
-		return (float)triangleEdgeDistribution((double)minValue, maxValue, scaler);
+		return Math.clamp(
+				(float)triangleEdgeDistribution((double)minValue, maxValue, scaler),
+				minValue, maxValue
+		);
 	}
 
-	public static float singleTriangleEdgeDistribution(float minValue, float maxValue, float scaler, boolean preferHigher) {
-		final float span = maxValue - minValue;
-		final float r1 = RandomUtils.insecure().randomFloat(0F, Math.nextUp(1F));
-		final float r2 = RandomUtils.insecure().randomFloat(0F, Math.nextUp(1F));
-		// Right triangle dist from [0, 1) preferring values closer to 0.
-		float offset = Math.abs(r1 - r2) * span * scaler;
+	public static double singleTriangleEdgeDistribution(double minValue, double maxValue, double scaler, boolean preferHigher) {
+		final double span = maxValue - minValue;
+		final double r1 = RandomUtils.insecure().randomFloat(0F, Math.nextUp(1F));
+		final double r2 = RandomUtils.insecure().randomFloat(0F, Math.nextUp(1F));
+		// Right triangle dist from [0, 1] preferring values closer to 0.
+		double offset = Math.abs(r1 - r2) * span * scaler;
 		// reflect about x=minValue for values out of range. Reflecting here flattens the tail-end of the distribution
 		if(offset > span) offset = 2F * span - offset;
 
 		return Math.clamp(
 				preferHigher ? maxValue - offset : minValue + offset,
+				minValue, maxValue
+		);
+	}
+
+	public static float singleTriangleEdgeDistribution(float minValue, float maxValue, double scaler, boolean preferHigher) {
+		return Math.clamp(
+				(float)singleTriangleEdgeDistribution((double)minValue, maxValue, scaler, preferHigher),
 				minValue, maxValue
 		);
 	}

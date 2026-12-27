@@ -3,7 +3,6 @@ package aesh.kai.mixin;
 import aesh.kai.BadThrows;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.phys.Vec3;
-import org.apache.commons.lang3.RandomUtils;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -36,7 +35,7 @@ public abstract class BadProjectile {
 			)
 			.scale(pow);
 		 */
-		if(uncertainty == 0) return;
+		if(uncertainty == 0F) return;
 		Vec3 base = new Vec3(xd, yd, zd).normalize();
 		double randSpread = Math.max(Math.nextDown(0.0172275 * uncertainty), 0);
 
@@ -44,8 +43,6 @@ public abstract class BadProjectile {
 		double[] offset = {randSpread, randSpread, randSpread};
 		for(int i = 0; i < 3; ++i) {
 			offset[i] = BadThrows.triangleEdgeDistribution(Math.nextDown(offset[i]), -Math.nextDown(offset[i]), syncedConfig.directionScaler);
-			if(RandomUtils.insecure().randomInt(0, 2) == 0)
-				offset[i] *= -1;
 		}
 
 		cir.setReturnValue(base.add(offset[0], offset[1], offset[2]).scale(pow));

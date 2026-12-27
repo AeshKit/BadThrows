@@ -21,7 +21,6 @@ public abstract class BadProjectile {
 							   float  pow,
 							   float  uncertainty,
 	                           CallbackInfoReturnable<Vec3> cir) {
-
 		if(!syncedConfig.doProjectileLogic || !syncedConfig.globalToggle) return;
 		badBlock(xd, yd, zd, pow, uncertainty, cir);
 	}
@@ -37,6 +36,7 @@ public abstract class BadProjectile {
 			)
 			.scale(pow);
 		 */
+		if(uncertainty == 0) return;
 		Vec3 base = new Vec3(xd, yd, zd).normalize();
 		double randSpread = Math.max(Math.nextDown(0.0172275 * uncertainty), 0);
 

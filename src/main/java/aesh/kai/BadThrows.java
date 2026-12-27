@@ -27,7 +27,9 @@ public class BadThrows implements ModInitializer {
 		final double r1 = RandomUtils.insecure().randomDouble(0D, Math.nextUp(1D));
 		final double r2 = RandomUtils.insecure().randomDouble(0D, Math.nextUp(1D));
 		final double offset = Math.abs(r1 - r2) * span * 0.5D;
-		return RandomUtils.insecure().randomBoolean() ? minValue + offset : maxValue - offset;
+		return Math.clamp(
+				RandomUtils.insecure().randomBoolean() ? minValue + offset : maxValue - offset,
+				minValue, maxValue);
 	}
 
 	public static float triangleEdgeDistribution(float minValue, float maxValue, float scaler) {
@@ -35,7 +37,10 @@ public class BadThrows implements ModInitializer {
 		final float r1 = RandomUtils.insecure().randomFloat(0F, Math.nextUp(1F));
 		final float r2 = RandomUtils.insecure().randomFloat(0F, Math.nextUp(1F));
 		final float offset = Math.abs(r1 - r2) * span * 0.5F;
-		return RandomUtils.insecure().randomBoolean() ? minValue + offset : maxValue - offset;
+		return Math.clamp(
+				RandomUtils.insecure().randomBoolean() ? minValue + offset : maxValue - offset,
+				minValue, maxValue
+		);
 	}
 
 	public static float singleTriangleEdgeDistribution(float minValue, float maxValue, float scaler, boolean preferHigher) {
@@ -47,6 +52,9 @@ public class BadThrows implements ModInitializer {
 		// reflect about x=minValue for values out of range. Reflecting here flattens the tail-end of the distribution
 		if(offset > span) offset = 2F * span - offset;
 
-		return preferHigher ? maxValue - offset : minValue + offset;
+		return Math.clamp(
+				preferHigher ? maxValue - offset : minValue + offset,
+				minValue, maxValue
+		);
 	}
 }

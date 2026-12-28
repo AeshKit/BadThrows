@@ -19,6 +19,7 @@ public class ServerConfig extends Config {
     public boolean doDropperLogic = true;
     public boolean doContainersLogic = true;
     public boolean doFishingLogic = true;
+    public boolean doExperienceOrbLogic = true;
 
     @ValidatedDouble.Restrict(min = 0D, max = 2D)
     public double directionScaler = 1.1D;

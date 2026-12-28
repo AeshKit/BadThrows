@@ -3,6 +3,7 @@
 	"package": "aesh.kai.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
+		"BadContainers",
 		"BadDispense",
 		"BadItemEntity",
 		"BadLivingEntity",

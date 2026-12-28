@@ -5,6 +5,7 @@
 	"mixins": [
 		"BadContainers",
 		"BadDispense",
+		"BadFishingHook",
 		"BadItemEntity",
 		"BadLivingEntity",
 		"BadProjectile"
